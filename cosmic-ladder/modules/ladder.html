@@ -1,0 +1,88 @@
+<div class="shell">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">✧</span>
+      <div>
+        <h1>Cosmic Distance Ladder</h1>
+        <p>Henrietta Leavitt’s law — from a 300 ly parallax check to galaxies beyond</p>
+      </div>
+    </div>
+    <div class="view-badges" id="viewBadges" aria-hidden="true">
+      <span class="badge" data-view="leavitt">01 · LAW</span>
+      <span class="badge" data-view="star">02 · STAR</span>
+      <span class="badge" data-view="distance">03 · DISTANCE</span>
+    </div>
+  </header>
+
+  <nav class="view-tabs" id="viewTabs" aria-label="Simulation views">
+    <button class="view-tab active" data-view="leavitt" type="button" aria-selected="true">
+      <span class="tab-no">01</span><span>Leavitt Diagram <em>(period–luminosity)</em></span>
+    </button>
+    <button class="view-tab" data-view="star" type="button" aria-selected="false">
+      <span class="tab-no">02</span><span>Single Star <em>(pulsation)</em></span>
+    </button>
+    <button class="view-tab" data-view="distance" type="button" aria-selected="false">
+      <span class="tab-no">03</span><span>Distance Calculator <em>(to Earth)</em></span>
+    </button>
+  </nav>
+
+  <div class="presets" id="presets" aria-label="Cepheid presets">
+    <span class="presets-label">Cepheid presets</span>
+    <button type="button" data-preset="short">Short period · dim</button>
+    <button type="button" data-preset="delta">Delta Cephei · medium</button>
+    <button type="button" data-preset="supergiant">Long period · supergiant</button>
+    <button type="button" data-preset="andromeda">Andromeda Cepheid</button>
+  </div>
+
+  <main class="layout">
+    <section class="stage">
+      <div class="stage-head">
+        <strong id="stageTitle">01 · Leavitt’s Period–Luminosity Law</strong>
+        <span id="timeDisplay" class="time">t = 0.00 d</span>
+      </div>
+      <canvas id="sky" aria-label="Cosmic distance ladder visualization"></canvas>
+      <div class="stage-foot">
+        <span id="stageCaption">Brightness vs period (log) · each stem is one Cepheid</span>
+        <span id="stageLegend" class="legend">cyan — selected Cepheid</span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="readout">
+        <span class="readout-label">Distance to Earth</span>
+        <strong id="distanceReadout">—</strong>
+        <span class="readout-label">Active observable</span>
+        <strong id="observableReadout">—</strong>
+      </div>
+
+      <section class="block">
+        <h2>Parameters</h2>
+        <div id="params"></div>
+      </section>
+
+      <section class="block">
+        <h2>Telemetry</h2>
+        <div id="telemetry" class="telemetry"></div>
+      </section>
+
+      <section class="block transport">
+        <h2>Time controls</h2>
+        <div class="buttons">
+          <button id="pause" class="btn primary" type="button">Pause</button>
+          <button id="step" class="btn" type="button">Step +0.05</button>
+          <button id="resetTime" class="btn" type="button">Reset Time</button>
+          <button id="resetAll" class="btn" type="button">Reset</button>
+        </div>
+        <label class="speed">
+          <span>Speed <b id="speedValue">1.0×</b></span>
+          <input id="speed" type="range" min="0.1" max="3" step="0.1" value="1" />
+        </label>
+      </section>
+
+      <section class="block">
+        <h2>How it works</h2>
+        <p id="explainer" class="explainer"></p>
+      </section>
+    </aside>
+  </main>
+</div>
